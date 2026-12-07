@@ -140,11 +140,12 @@ const answers={};
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
+const SLUG={'نعم':'yes','لا':'no','أقل من ساعتين':'less-2','2–4 ساعات':'2-4','أكثر من 4 ساعات':'more-4'};
 function setSide(step){document.querySelectorAll('.steps li').forEach(li=>{const s=+li.dataset.s;li.classList.toggle('on',s===step);li.classList.toggle('done',s<step)})}
 function show(k){
   document.querySelectorAll('.q').forEach(q=>q.classList.remove('show'));
-  if(k==='stop'){$('.q[data-q="stop"]').classList.add('show');$('#next').style.display='none';$('#prev').style.visibility='visible';return}
-  if(k==='sent'){
+  if(k==='stop'){ if(typeof track==='function') track('not-eligible');$('.q[data-q="stop"]').classList.add('show');$('#next').style.display='none';$('#prev').style.visibility='visible';return}
+  if(k==='sent'){ if(typeof track==='function') track('qualified');
     $('.q[data-q="sent"]').classList.add('show'); $('#actions').style.display='none'; setSide(2);
     document.querySelectorAll('.prog i').forEach(b=>b.classList.add('on'));
     $('#progLabel').textContent='تم ✓';
@@ -164,12 +165,24 @@ function next(){
   const q=qs[i], key=q.dataset.q, c=q.querySelector('input:checked');
   if(!c){q.querySelector('h3').animate([{transform:'translateX(6px)'},{transform:'translateX(-6px)'},{transform:'none'}],{duration:250});return}
   answers[key]=c.value;
+  if(typeof track==='function') track('q-'+key+'-'+(SLUG[c.value]||'other'));
   if((key==='age'||key==='phone')&&c.value==='لا'){stopped=true;show('stop');return}
   if(i===qs.length-1){show('sent');return}
   i++; show(i);
 }
 $('#next').onclick=next;
 $('#prev').onclick=()=>{ if(stopped){stopped=false;show(i);return} if(i>0){i--;show(i)} };
+</script>
+<script data-goatcounter="https://tc-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  // send a click/event to GoatCounter (waits until the counter script has loaded)
+  function track(name){
+    const send=()=>window.goatcounter.count({path:name,title:name,event:true});
+    if(window.goatcounter&&window.goatcounter.count) send();
+    else window.addEventListener('load',()=>{ if(window.goatcounter&&window.goatcounter.count) send(); });
+  }
+  document.querySelector('.q[data-q="sent"] .btn.tg').addEventListener('click',()=>track('click-telegram'));
+  document.querySelector('#waBtn').addEventListener('click',()=>track('click-whatsapp'));
 </script>
 </body>
 </html>

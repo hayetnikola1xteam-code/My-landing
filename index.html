@@ -388,5 +388,16 @@ footer .cols a{display:block}
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
+<script data-goatcounter="https://tc-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  // send a click/event to GoatCounter (waits until the counter script has loaded)
+  function track(name){
+    const send=()=>window.goatcounter.count({path:name,title:name,event:true});
+    if(window.goatcounter&&window.goatcounter.count) send();
+    else window.addEventListener('load',()=>{ if(window.goatcounter&&window.goatcounter.count) send(); });
+  }
+  document.querySelectorAll('a[href="apply.html"]').forEach(a=>a.addEventListener('click',()=>track('click-become-agent')));
+  document.querySelectorAll('a[href*="t.me/"]').forEach(a=>a.addEventListener('click',()=>track('click-telegram-main')));
+</script>
 </body>
 </html>
