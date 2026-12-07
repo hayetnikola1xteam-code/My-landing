@@ -44,7 +44,26 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 .links a:hover{color:var(--g1)}
 
 /* hero */
-.hero{background:radial-gradient(ellipse at 30% 45%,#3b3226 0%,#1c1915 55%,#141210 100%);color:#f3eee6;overflow:hidden;padding:0}
+.hero{position:relative;background:
+  radial-gradient(ellipse 60% 70% at 85% 35%,rgba(255,212,0,.28),transparent 70%),
+  radial-gradient(ellipse 45% 55% at 10% 85%,rgba(214,40,40,.18),transparent 70%),
+  linear-gradient(115deg,#0d1420 0%,#141a12 45%,#2a2a08 100%);color:#f3eee6;overflow:hidden;padding:0}
+.hero .wrap{position:relative;z-index:2}
+/* floating background coins */
+.coins{position:absolute;inset:0;z-index:1;pointer-events:none}
+.coins i{position:absolute;display:block;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff7b0 0%,#ffd400 38%,#d9a400 70%,#8a6200 100%);
+  box-shadow:inset -3px -3px 0 rgba(120,70,0,.35),0 0 18px rgba(255,212,0,.55);
+  animation:drift var(--d) ease-in-out infinite,glow var(--g) ease-in-out infinite;animation-delay:var(--dl),var(--dl)}
+@keyframes drift{
+  0%,100%{transform:translateY(0) rotate(var(--r)) scaleX(var(--sx))}
+  25%{transform:translateY(-10px) rotate(calc(var(--r) + 8deg)) scaleX(calc(var(--sx) * .85))}
+  50%{transform:translateY(4px) rotate(calc(var(--r) - 6deg)) scaleX(var(--sx))}
+  75%{transform:translateY(-6px) rotate(calc(var(--r) + 4deg)) scaleX(calc(var(--sx) * .9))}}
+@keyframes glow{0%,100%{filter:brightness(1) blur(var(--b))}50%{filter:brightness(1.35) blur(var(--b))}}
+@keyframes shake{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(9deg) translateY(-8px)}40%{transform:rotate(-7deg) translateY(-14px)}60%{transform:rotate(6deg) translateY(-6px)}80%{transform:rotate(-4deg) translateY(-10px)}}
+@keyframes bigglow{0%,100%{box-shadow:inset -6px -4px 0 rgba(0,0,0,.15),0 0 25px rgba(255,212,0,.45)}50%{box-shadow:inset -6px -4px 0 rgba(0,0,0,.15),0 0 55px rgba(255,212,0,.95),0 0 90px rgba(214,40,40,.35)}}
+@media (prefers-reduced-motion:reduce){.coins i,.coin{animation:none!important}}
 .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px;min-height:740px}
 .hero .eyebrow{color:var(--g1)}
 .hero h1{font-size:clamp(48px,7vw,96px);font-weight:900;line-height:1.2}
@@ -68,7 +87,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:8
 .load i{display:block;height:3px;background:#333;border-radius:3px;margin-top:3px;overflow:hidden}
 .load i::after{content:"";display:block;width:50%;height:100%;background:linear-gradient(90deg,#6fcf7b,var(--g1))}
 .coin{position:absolute;right:70px;top:170px;width:62px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--g1),var(--g3));
-  box-shadow:inset -6px -4px 0 rgba(0,0,0,.15),0 10px 30px rgba(0,0,0,.5);animation:float 4s ease-in-out infinite}
+  box-shadow:inset -6px -4px 0 rgba(0,0,0,.15),0 10px 30px rgba(0,0,0,.5);animation:shake 3.2s ease-in-out infinite,bigglow 2.4s ease-in-out infinite}
 .tagline{position:absolute;bottom:22px;direction:ltr;letter-spacing:4px;font-size:11px;color:#8b8274}
 @keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
 
@@ -204,6 +223,7 @@ footer .cols a{display:block}
 
 <!-- HERO -->
 <header class="hero">
+  <div class="coins" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">NOVA • انضم إلى فريق المبيعات</div>
@@ -398,6 +418,20 @@ footer .cols a{display:block}
   }
   document.querySelectorAll('a[href="apply.html"]').forEach(a=>a.addEventListener('click',()=>track('click-become-agent')));
   document.querySelectorAll('a[href*="t.me/"]').forEach(a=>a.addEventListener('click',()=>track('click-telegram-main')));
+</script>
+<script>
+  // scatter glowing coins across the hero background
+  (function(){
+    const box=document.querySelector('.coins'); if(!box) return;
+    const n=window.innerWidth<700?14:28;
+    for(let k=0;k<n;k++){
+      const c=document.createElement('i'), size=10+Math.random()*34, far=size<20;
+      c.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;`+
+        `opacity:${far?.45:.85};--b:${far?2:0}px;--r:${Math.random()*360}deg;--sx:${.45+Math.random()*.55};`+
+        `--d:${3+Math.random()*4}s;--g:${2+Math.random()*3}s;--dl:${-Math.random()*5}s`;
+      box.appendChild(c);
+    }
+  })();
 </script>
 </body>
 </html>
