@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA — طلب الانضمام</title>
+<title>TeamCash — طلب الانضمام</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ label.f{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
 </head>
 <body>
 <nav><div class="in">
-  <a href="index.html" class="logo"><img src="image.png" alt="NOVA logo">NOVA</a>
+  <a href="index.html" class="logo"><img src="image.png" alt="TeamCash logo">TeamCash</a>
   <a href="index.html" class="back">→ العودة إلى الصفحة الرئيسية</a>
 </div></nav>
 
@@ -90,7 +90,7 @@ label.f{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
   </aside>
 
   <section class="card">
-    <div class="top">طلب الانضمام إلى NOVA</div>
+    <div class="top">طلب الانضمام إلى TeamCash</div>
     <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
     <h2>تقديم طلب الشراكة</h2>
     <div class="prog-label" id="progLabel">السؤال ١ من ٣</div>
@@ -151,7 +151,7 @@ function show(k){
     $('.q[data-q="sent"]').classList.add('show'); $('#actions').style.display='none'; setSide(2);
     document.querySelectorAll('.prog i').forEach(b=>b.classList.add('on'));
     $('#progLabel').textContent='تم ✓';
-    const msg='مرحبًا، أريد الانضمام إلى NOVA كوكيل.\nالعمر 18+: '+answers.age+'\nهاتف ذكي: '+answers.phone+'\nساعات العمل: '+answers.hours;
+    const msg='مرحبًا، أريد الانضمام إلى TeamCash كوكيل.\nالعمر 18+: '+answers.age+'\nهاتف ذكي: '+answers.phone+'\nساعات العمل: '+answers.hours;
     $('#waBtn').href='https://wa.me/79959849568?text='+encodeURIComponent(msg);
     return}
   qs[k].classList.add('show'); setSide(1);
