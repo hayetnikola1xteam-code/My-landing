@@ -57,6 +57,10 @@ label.f{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
 .btn{flex:1;border:0;cursor:pointer;padding:15px 20px;border-radius:12px;font-weight:800;font-size:17px;color:#2a1d05;background:linear-gradient(90deg,var(--g1),var(--g2) 60%,#e9a842);box-shadow:0 5px 0 var(--g3);transition:transform .15s;text-align:center}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{flex:0 0 auto;background:#fff;border:1px solid var(--line);box-shadow:none;color:var(--muted)}
+.contact-btns{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.contact-btns .btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:12px 26px}
+.contact-btns svg{width:20px;height:20px;fill:#fff}
+.btn.wa{background:#25D366;color:#fff;box-shadow:0 5px 0 #1a9e4b}
 .btn.tg{background:var(--tg);color:#fff;box-shadow:0 5px 0 #17769f}
 .summary{background:#faf6ec;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:15px}
 .summary div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
@@ -120,6 +124,7 @@ label.f{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
       <div class="field"><label class="f" for="city">المدينة</label>
         <select id="city"><option value="">اختر المدينة</option><option>بغداد</option><option>البصرة</option><option>أربيل</option><option>الموصل</option><option>النجف</option><option>كربلاء</option><option>السليمانية</option><option>كركوك</option><option>أخرى</option></select></div>
       <div class="field"><label class="f" for="tgUser">اسم المستخدم في تيليجرام أو رقم الهاتف</label><input id="tgUser" placeholder="@username أو 07xxxxxxxxx" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label class="f" for="wa">رقم الواتساب</label><input id="wa" type="tel" inputmode="tel" placeholder="+964 7xx xxx xxxx" dir="ltr" style="text-align:right"></div>
       <div class="err" id="err"></div>
     </div>
 
@@ -135,7 +140,10 @@ label.f{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
     <!-- sent -->
     <div class="q" data-q="sent">
       <div class="stop"><div class="check">✓</div><h3>تم إرسال طلبك بنجاح</h3><p style="color:var(--muted)">شكرًا لك! سيتواصل معك أحد أعضاء فريقنا قريبًا عبر بيانات التواصل التي أدخلتها.</p>
-      <a class="btn tg" href="https://t.me/paypartner_mea" target="_blank" style="display:inline-block;margin-top:18px;padding:12px 26px">تواصل معنا عبر تيليجرام</a></div>
+      <div class="contact-btns">
+        <a class="btn tg" href="https://t.me/paypartner_mea" target="_blank"><svg viewBox="0 0 24 24"><path d="M9.8 15.6l-.4 5.3c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-16.9c.3-1.5-.6-2.1-1.6-1.7L1.2 10.4c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L18.9 6c.6-.4 1.1-.2.7.2"/></svg>تيليجرام</a>
+        <a class="btn wa" href="https://wa.me/79959849568" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>واتساب</a>
+      </div></div>
     </div>
 
     <!-- not eligible -->
@@ -175,9 +183,10 @@ document.querySelectorAll('.opt input').forEach(r=>r.addEventListener('change',(
 function next(){
   const q=qs[i], key=q.dataset.q;
   if(key==='contact'){
-    const name=$('#name').value.trim(), city=$('#city').value, tg=$('#tgUser').value.trim();
-    if(!name||!city||!tg){$('#err').textContent='يرجى تعبئة جميع الحقول.';return}
-    $('#err').textContent=''; Object.assign(answers,{name,city,tg});
+    const name=$('#name').value.trim(), city=$('#city').value, tg=$('#tgUser').value.trim(), wa=$('#wa').value.trim();
+    if(!name||!city||!tg||!wa){$('#err').textContent='يرجى تعبئة جميع الحقول.';return}
+    if(wa.replace(/\D/g,'').length<8){$('#err').textContent='يرجى إدخال رقم واتساب صحيح.';return}
+    $('#err').textContent=''; Object.assign(answers,{name,city,tg,wa});
   }else{
     const c=q.querySelector('input:checked');
     if(!c){q.querySelector('h3').animate([{transform:'translateX(6px)'},{transform:'translateX(-6px)'},{transform:'none'}],{duration:250});return}
@@ -191,7 +200,7 @@ $('#next').onclick=next;
 $('#prev').onclick=()=>{ if(stopped){stopped=false;show(i);return} if(i>0){i--;show(i)} };
 
 function buildSummary(){
-  const rows=[['الاسم',answers.name],['المدينة',answers.city],['التواصل',answers.tg],['العمر 18+',answers.age],['هاتف ذكي',answers.phone],['ساعات العمل',answers.hours]];
+  const rows=[['الاسم',answers.name],['المدينة',answers.city],['تيليجرام / الهاتف',answers.tg],['واتساب',answers.wa],['العمر 18+',answers.age],['هاتف ذكي',answers.phone],['ساعات العمل',answers.hours]];
   $('#summary').innerHTML=rows.map(([k,v])=>`<div><span>${k}</span><b></b></div>`).join('');
   $('#summary').querySelectorAll('b').forEach((b,n)=>b.textContent=rows[n][1]);
 }
@@ -202,7 +211,7 @@ $('#sendBtn').addEventListener('click',async()=>{
   try{
     const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({access_key:ACCESS_KEY,subject:'طلب انضمام جديد — NOVA',from_name:'NOVA Applications',
-        'الاسم':answers.name,'المدينة':answers.city,'التواصل':answers.tg,'العمر 18+':answers.age,'هاتف ذكي':answers.phone,'ساعات العمل':answers.hours,botcheck:''})});
+        'الاسم':answers.name,'المدينة':answers.city,'تيليجرام / الهاتف':answers.tg,'واتساب':answers.wa,'العمر 18+':answers.age,'هاتف ذكي':answers.phone,'ساعات العمل':answers.hours,botcheck:''})});
     const data=await res.json();
     if(!data.success) throw new Error(data.message);
     document.querySelectorAll('.q').forEach(q=>q.classList.remove('show'));
