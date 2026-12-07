@@ -128,8 +128,14 @@ label.f{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
       <div class="check">✓</div>
       <h3 style="text-align:center">راجع طلبك</h3>
       <div class="summary" id="summary"></div>
-      <a class="btn tg" id="sendTg" href="https://t.me/paypartner_mea" target="_blank" style="display:block">إرسال الطلب عبر تيليجرام</a>
-      <p class="note">عند الضغط، سيتم نسخ بيانات طلبك تلقائيًا. الصقها في المحادثة وأرسلها لنا.</p>
+      <button class="btn" id="sendBtn" style="display:block;width:100%">إرسال الطلب</button>
+      <p class="note" id="sendNote">بالضغط على إرسال، سيتم إرسال طلبك إلى فريقنا وسنتواصل معك قريبًا.</p>
+    </div>
+
+    <!-- sent -->
+    <div class="q" data-q="sent">
+      <div class="stop"><div class="check">✓</div><h3>تم إرسال طلبك بنجاح</h3><p style="color:var(--muted)">شكرًا لك! سيتواصل معك أحد أعضاء فريقنا قريبًا عبر بيانات التواصل التي أدخلتها.</p>
+      <a class="btn tg" href="https://t.me/paypartner_mea" target="_blank" style="display:inline-block;margin-top:18px;padding:12px 26px">تواصل معنا عبر تيليجرام</a></div>
     </div>
 
     <!-- not eligible -->
@@ -188,9 +194,26 @@ function buildSummary(){
   const rows=[['الاسم',answers.name],['المدينة',answers.city],['التواصل',answers.tg],['العمر 18+',answers.age],['هاتف ذكي',answers.phone],['ساعات العمل',answers.hours]];
   $('#summary').innerHTML=rows.map(([k,v])=>`<div><span>${k}</span><b></b></div>`).join('');
   $('#summary').querySelectorAll('b').forEach((b,n)=>b.textContent=rows[n][1]);
-  window.reqText='طلب انضمام إلى NOVA\n'+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
 }
-$('#sendTg').addEventListener('click',()=>{ if(navigator.clipboard) navigator.clipboard.writeText(window.reqText||'').catch(()=>{}); });
+const ACCESS_KEY='80d43dc9-ef1d-4f81-a5fc-355cc6afc8ba';
+$('#sendBtn').addEventListener('click',async()=>{
+  const btn=$('#sendBtn'), note=$('#sendNote');
+  btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:ACCESS_KEY,subject:'طلب انضمام جديد — NOVA',from_name:'NOVA Applications',
+        'الاسم':answers.name,'المدينة':answers.city,'التواصل':answers.tg,'العمر 18+':answers.age,'هاتف ذكي':answers.phone,'ساعات العمل':answers.hours,botcheck:''})});
+    const data=await res.json();
+    if(!data.success) throw new Error(data.message);
+    document.querySelectorAll('.q').forEach(q=>q.classList.remove('show'));
+    $('.q[data-q="sent"]').classList.add('show');
+    $('#actions').style.display='none';
+    document.querySelectorAll('.steps li').forEach(li=>{li.classList.remove('on');li.classList.add('done')});
+  }catch(e){
+    btn.disabled=false; btn.textContent='إرسال الطلب';
+    note.style.color='#c0392b'; note.textContent='حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.';
+  }
+});
 </script>
 </body>
 </html>
